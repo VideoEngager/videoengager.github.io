@@ -10,6 +10,7 @@ on:
       - llms.txt
       - README.md
       - '**/README.md'
+      - 'examples/**'
   workflow_dispatch:
 
 permissions:

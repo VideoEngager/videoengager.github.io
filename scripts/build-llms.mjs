@@ -13,6 +13,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://videoengager.github.io';
 const DOCS_BASE = `${SITE}/videoengager.widget`;
 const REPO = 'https://github.com/VideoEngager/videoengager.github.io';
+// GitHub file view: readable by browser-based fetchers (e.g. Gemini) that cannot open raw .md/.js files.
+const BLOB = `${REPO}/blob/master`;
 
 const TITLE = 'VideoEngager';
 const SUMMARY = 'Video, screen share and co-browse (web, iOS, Android) for contact centers on Genesys Cloud, Salesforce and other platforms via the Core SDK.';
@@ -36,15 +38,15 @@ const NOTES = [
   'New visitor-side integrations use the Core SDK. The Widget Hub is deprecated; do not start new work on it.',
   'Keep the Partner Access Key (PAK) on your backend. The examples call the API from the browser only to show the pattern.',
   'Production hosts: videome.leadsecure.com (US), videome.videoengager.eu (EU), uae.leadsecure.com (UAE).',
-  'Each example below links its README (setup and configuration) where one exists, followed by the live demo URL.',
+  'Each example below links its README (setup and configuration) where one exists, followed by the live demo URL. "On GitHub" links show the README and source files as GitHub pages, for tools that cannot fetch raw .md or .js files.',
 ];
 
 const demos = JSON.parse(fs.readFileSync(path.join(ROOT, 'demos.json'), 'utf8'));
 
-// Only READMEs committed to git are published, so only those are linked.
+// Only files committed to git are published, so only those are linked.
 let tracked;
 try {
-  tracked = new Set(execSync('git ls-files -- "*README.md"', { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean));
+  tracked = new Set(execSync('git ls-files', { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean));
 } catch {
   tracked = null; // no git: fall back to what is on disk
 }
@@ -62,10 +64,25 @@ function findReadme(href) {
   return null;
 }
 
+// The demo's entry page plus the local scripts it loads (the integration code), if published.
+function findSources(href) {
+  const p = new URL(href, SITE).pathname.replace(/^\/+/, '');
+  const page = p.endsWith('/') ? `${p}index.html` : (path.extname(p) ? p : `${p}/index.html`);
+  if (!isPublished(page)) return [];
+  const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+  const scripts = [...html.matchAll(/<script[^>]*\ssrc=["']([^"']+)["']/gi)]
+    .map((m) => m[1].split(/[?#]/)[0])
+    .filter((src) => src && !/^([a-z]+:)?\/\//i.test(src))
+    .map((src) => path.posix.normalize(src.startsWith('/') ? src.slice(1) : path.posix.join(path.posix.dirname(page), src)))
+    .filter(isPublished);
+  return [page, ...new Set(scripts)];
+}
+
 const items = demos.map((d) => ({
   ...d,
   live: new URL(d.href, SITE).href,
   readme: findReadme(d.href),
+  sources: findSources(d.href),
   isOptional: d.optional === true || (d.tags || []).includes('legacy'),
 }));
 
@@ -81,9 +98,13 @@ for (const d of items) {
 const sentence = (s) => { s = (s || '').trim(); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
 
 // ---- llms.txt ----
-const llmItem = (d) => d.readme
+const onGitHub = (d) => {
+  const files = [d.readme, ...d.sources].filter(Boolean);
+  return files.length ? ` On GitHub: ${files.map((f) => `[${path.posix.basename(f)}](${BLOB}/${f})`).join(', ')}.` : '';
+};
+const llmItem = (d) => (d.readme
   ? `- [${d.title}](${SITE}/${d.readme}): ${sentence(d.desc)} Live demo: ${d.live}`
-  : `- [${d.title}](${d.live}): ${sentence(d.desc)}`;
+  : `- [${d.title}](${d.live}): ${sentence(d.desc)}`) + onGitHub(d);
 const docItem = ([t, u, n]) => `- [${t}](${u})${n ? `: ${n}` : ''}`;
 
 const llms = [

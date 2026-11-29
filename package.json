@@ -5,6 +5,7 @@
     "main": "app.js",
     "scripts": {
         "start": "node server.js",
+        "build:llms": "node scripts/build-llms.mjs",
         "webdriver": "node node_modules/protractor/bin/webdriver-manager update --standalone",
         "protractor": "npx protractor",
         "test": "npm-run-all -p -r start protractor"

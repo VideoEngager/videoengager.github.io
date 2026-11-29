@@ -301,7 +301,7 @@
   {
     "title": "VideoEngager (Standalone) demo",
     "href": "/examples/videoengager-standalone/index.html",
-    "desc": "Demonstration of VideoEngager inbound calls without relaying on external Contact Center Solutions",
+    "desc": "Demonstration of VideoEngager inbound calls without relying on external Contact Center Solutions",
     "category": "Standalone Mode",
     "tags": [
       "agent-sdk",
@@ -346,7 +346,7 @@
   },
   {
     "title": "Schedule a Meeting",
-    "href": "https://videoengager.github.io/examples/schedules/callwiz4.html",
+    "href": "/examples/schedules/callwiz4.html",
     "category": "Scheduling Suite",
     "desc": "Two-page scheduling wizard that lets agents configure branding, collect customer details, and generate a meeting link and calendar invite with timezone support.",
     "tags": ["scheduling", "wizard", "genesys", "meeting", "calendar", "branding"],

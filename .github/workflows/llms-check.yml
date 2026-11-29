@@ -1,0 +1,32 @@
+name: llms.txt and README up to date
+
+# GitHub Pages serves master as-is (branch deploy, no build step), so the
+# generated files must be committed. This fails the PR when they are stale.
+on:
+  pull_request:
+    paths:
+      - demos.json
+      - scripts/build-llms.mjs
+      - llms.txt
+      - README.md
+      - '**/README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-llms.mjs
+      - name: Fail if generated files changed
+        run: |
+          if ! git diff --exit-code -- llms.txt README.md; then
+            echo "::error::llms.txt / README.md are out of date. Run 'npm run build:llms' and commit the result."
+            exit 1
+          fi

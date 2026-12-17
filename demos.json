@@ -248,6 +248,13 @@
     "tags": ["core-sdk", "genesys", "messenger", "vanilla", "localization", "multilingual"]
   },
   {
+    "title": "Core SDK Video and Co-browse — Genesys Cloud",
+    "href": "/examples/core-sdk-genesys-cobrowse/index.html",
+    "desc": "Start an inbound video call with Genesys Messenger, share a sample form and approve control or navigation requests. Copy the snippet or generate a userscript to try it on your own site.",
+    "category": "Integrations: Genesys",
+    "tags": ["core-sdk", "genesys", "messenger", "cobrowse", "co-browse", "video", "snippet", "userscript", "vanilla"]
+  },
+  {
     "title": "Standalone Co-browsing",
     "href": "/examples/standaloneCobrowse/index.html",
     "desc": "Independent co-browsing implementation.",

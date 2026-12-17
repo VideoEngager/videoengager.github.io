@@ -28,6 +28,7 @@ Browse them all at **https://videoengager.github.io**. For AI coding assistants 
 - [Genesys Node Scheduling](https://videoengager.github.io/examples/genesys-node-demonstration) — Schedule video meetings and callbacks while keeping PII on your servers. ([README](examples/genesys-node-demonstration/README.md))
 - [Genesys Schedule API Demo](https://videoengager.github.io/examples/genesys-schedule-api-demo/index.html) — Genesys schedule CRUD demonstration. ([README](examples/genesys-schedule-api-demo/README.md))
 - [Core SDK Multilingual — Genesys Cloud](https://videoengager.github.io/examples/core-sdk-multilingual/index.html?env=production) — The Core SDK Quick Start with a language picker: the visitor's video UI opens in the chosen language. Languages come from the localization CSV; the language is passed per call as callConfigs.lang (Core SDK 6.2.7). ([README](examples/core-sdk-multilingual/README.md))
+- [Core SDK Video and Co-browse — Genesys Cloud](https://videoengager.github.io/examples/core-sdk-genesys-cobrowse/index.html) — Start an inbound video call with Genesys Messenger, share a sample form and approve control or navigation requests. Copy the snippet or generate a userscript to try it on your own site. ([README](examples/core-sdk-genesys-cobrowse/README.md))
 
 ## API Usage: Interactions
 - [Agent Interactions](https://videoengager.github.io/examples/agent-interactions-demo-gui.html) — Agent-facing interface: accept/reject, mute/unmute, more.
